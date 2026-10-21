@@ -1,47 +1,68 @@
 package cz.utb.meteodenik
 
+import android.content.IntentFilter
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.core.content.ContextCompat
+import cz.utb.meteodenik.ui.SeznamMestObrazovka
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 
+private const val TAG = "Cyklus"
+
 class MainActivity : ComponentActivity() {
+
+    private val receiver = ZaznamUlozenReceiver { mesto ->
+        Log.d(TAG, "MainActivity  záznam uložen   (mesto = $mesto)")
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Log.d(TAG, "MainActivity  onCreate   (savedInstanceState = $savedInstanceState)")
         enableEdgeToEdge()
         setContent {
             MeteoDenikTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "VaclavTomecek",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                SeznamMestObrazovka()
             }
         }
     }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+    override fun onDestroy() {
+        super.onDestroy()
+        Log.d(TAG, "MainActivity  onDestroy  (isFinishing = $isFinishing)")
+    }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    MeteoDenikTheme {
-        Greeting("VaclavTomecek")
+    override fun onPause() {
+        super.onPause()
+        Log.d(TAG, "MainActivity  onPause")
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        Log.d(TAG, "MainActivity  onRestart")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Log.d(TAG, "MainActivity  onResume")
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Log.d(TAG, "MainActivity  onStart")
+        ContextCompat.registerReceiver(
+            this,
+            receiver,
+            IntentFilter(ZaznamUlozenReceiver.AKCE),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Log.d(TAG, "MainActivity  onStop")
+        unregisterReceiver(receiver)
     }
 }
