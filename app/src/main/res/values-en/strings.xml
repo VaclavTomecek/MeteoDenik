@@ -7,11 +7,19 @@
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Temperature not available</string>
     <string name="poslat_zpravu">Save entry</string>
-    <string name="title_activity_detail_mesta">DetailMestaActivity</string>
+    <string name="title_activity_detail_mesta">City detail</string>
     <string name="poloha_zjistit">Get location</string>
-    <string name="poloha_vysvetleni">We need your approximate location to show you the weather in the city where you are right now.</string>
+    <string name="poloha_vysvetleni">We need your approximate location to show you the weather in your city. Without permission, you will have to set the city manually.</string>
     <string name="poloha_pokracovat">Continue</string>
     <string name="poloha_povolena">Location is allowed</string>
     <string name="poloha_bez_opravneni">Without location permission, please choose a city manually.</string>
     <string name="otevrit_nastaveni">Open settings</string>
+    <string name="poloha_souradnice">Latitude %1$.4f°, longitude %2$.4f°</string>
+    <string name="poloha_zjistuji">Getting your location…</string>
+    <string name="poloha_nedostupna">Your location is not available yet. Make sure location is turned on in your phone.</string>
+
+    <plurals name="pocet_mest">
+        <item quantity="one">%d city in the list</item>
+        <item quantity="other">%d cities in the list</item>
+    </plurals>
 </resources>

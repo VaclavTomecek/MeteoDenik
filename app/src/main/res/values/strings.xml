@@ -6,11 +6,21 @@
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Teplota není k dispozici</string>
     <string name="poslat_zpravu">Zapsat záznam</string>
-    <string name="title_activity_detail_mesta">DetailMestaActivity</string>
+    <string name="title_activity_detail_mesta">Detail města</string>
     <string name="poloha_zjistit">Zjistit polohu</string>
-    <string name="poloha_vysvetleni">Přibližnou polohu potřebujeme, abychom vám nabídli počasí ve městě, kde právě jste.</string>
+    <string name="poloha_vysvetleni">Přibližnou polohu potřebujeme, abychom Vám mohli zobrazit počasí v daném městě. Bez povolení si musíte nastavit město ručně.</string>
     <string name="poloha_pokracovat">Pokračovat</string>
     <string name="poloha_povolena">Poloha je povolena</string>
     <string name="poloha_bez_opravneni">Bez oprávnění k poloze vyberte město ručně.</string>
     <string name="otevrit_nastaveni">Otevřít nastavení</string>
+    <string name="poloha_souradnice">Šířka %1$.4f°, délka %2$.4f°</string>
+    <string name="poloha_zjistuji">Zjišťuji polohu…</string>
+    <string name="poloha_nedostupna">Polohu se zatím nepodařilo zjistit. Zkontrolujte, že je v telefonu zapnutá poloha.</string>
+
+    <plurals name="pocet_mest">
+        <item quantity="one">%d město v seznamu</item>
+        <item quantity="few">%d města v seznamu</item>
+        <item quantity="many">%d města v seznamu</item>
+        <item quantity="other">%d měst v seznamu</item>
+    </plurals>
 </resources>

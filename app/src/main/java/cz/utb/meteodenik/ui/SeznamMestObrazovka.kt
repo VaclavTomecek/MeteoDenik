@@ -1,6 +1,7 @@
 package cz.utb.meteodenik.ui
 
 import android.content.Intent
+import android.location.Location
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -11,15 +12,21 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.DetailMestaActivity
 import cz.utb.meteodenik.Mesto
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.ZaznamUlozenReceiver
+import cz.utb.meteodenik.zjistiPolohu
 
 private val UKAZKOVA_MESTA = listOf(
     Mesto("Zlín", 21.4),
@@ -29,7 +36,10 @@ private val UKAZKOVA_MESTA = listOf(
 
 @Composable
 fun SeznamMestObrazovka() {
-    val context = LocalContext.current          // Context pro startActivity – na začátku funkce
+    val context = LocalContext.current
+    var poloha by remember { mutableStateOf<Location?>(null) }
+    var polohaZjistovana by remember { mutableStateOf(false) }
+    var polohaNacita by remember { mutableStateOf(false) }
 
     Scaffold { insety ->
         Column(modifier = Modifier.padding(insety).padding(16.dp)) {
@@ -37,11 +47,36 @@ fun SeznamMestObrazovka() {
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineMedium
             )
-            PolohaKarta(onPolohaPovolena = {})
+            Text(
+                text = pluralStringResource(
+                    R.plurals.pocet_mest, UKAZKOVA_MESTA.size, UKAZKOVA_MESTA.size
+                ),
+                style = MaterialTheme.typography.bodyMedium
+            )
+            PolohaKarta(onPolohaPovolena = {
+                polohaZjistovana = true
+                polohaNacita = true
+                zjistiPolohu(context) { vysledek ->
+                    poloha = vysledek
+                    polohaNacita = false
+                }
+            })
+            if (polohaZjistovana) {
+                Text(
+                    text = when {
+                        polohaNacita -> stringResource(R.string.poloha_zjistuji)
+                        poloha != null -> stringResource(
+                            R.string.poloha_souradnice, poloha!!.latitude, poloha!!.longitude
+                        )
+                        else -> stringResource(R.string.poloha_nedostupna)
+                    },
+                    modifier = Modifier.padding(horizontal = 16.dp)
+                )
+            }
             UKAZKOVA_MESTA.forEach { mesto ->
                 RadekMesta(mesto = mesto, priKliknuti = {
                     val intent = Intent(context, DetailMestaActivity::class.java).apply {
-                        putExtra(DetailMestaActivity.EXTRA_MESTO, mesto.nazev)      // data právě toho města
+                        putExtra(DetailMestaActivity.EXTRA_MESTO, mesto.nazev)
                         putExtra(DetailMestaActivity.EXTRA_TEPLOTA, mesto.teplota)
                     }
                     context.startActivity(intent)
@@ -49,8 +84,8 @@ fun SeznamMestObrazovka() {
             }
             Button(onClick = {
                 val intent = Intent(ZaznamUlozenReceiver.AKCE).apply {
-                    setPackage(context.packageName)          // broadcast jen pro naši aplikaci
-                    putExtra(ZaznamUlozenReceiver.EXTRA_MESTO, "Zlín")
+                    setPackage(context.packageName)
+                    putExtra(ZaznamUlozenReceiver.EXTRA_MESTO, UKAZKOVA_MESTA.first().nazev)
                 }
                 context.sendBroadcast(intent)
             }) {
@@ -66,7 +101,7 @@ fun RadekMesta(mesto: Mesto, priKliknuti: () -> Unit) {
         modifier = Modifier
             .background(colorResource(R.color.pozadi_karty))
             .fillMaxWidth()
-            .clickable(onClick = priKliknuti)      // celý řádek reaguje na klepnutí
+            .clickable(onClick = priKliknuti)
             .padding(16.dp)
     ) {
         Text(text = mesto.nazev, style = MaterialTheme.typography.bodyLarge)

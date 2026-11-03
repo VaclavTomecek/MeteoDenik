@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,9 +45,15 @@ fun PolohaKarta(onPolohaPovolena: () -> Unit) {
 
     var stav by remember {
         mutableStateOf(
-            if (ContextCompat.checkSelfPermission(context, OPRAVNENI_POLOHA)
-                == PackageManager.PERMISSION_GRANTED
-            ) StavOpravneni.UDELENO else StavOpravneni.NEZNAMY
+            when {
+                ContextCompat.checkSelfPermission(context, OPRAVNENI_POLOHA)
+                    == PackageManager.PERMISSION_GRANTED -> StavOpravneni.UDELENO
+                // po restartu aplikace: jednou už odmítnuto, systém se ještě zeptá
+                activity != null && ActivityCompat
+                    .shouldShowRequestPermissionRationale(activity, OPRAVNENI_POLOHA)
+                    -> StavOpravneni.ODMITNUTO
+                else -> StavOpravneni.NEZNAMY
+            }
         )
     }
     var zobrazitVysvetleni by remember { mutableStateOf(false) }
@@ -64,8 +71,12 @@ fun PolohaKarta(onPolohaPovolena: () -> Unit) {
         if (povoleno) onPolohaPovolena()
     }
 
-    // Návrat z Nastavení: uživatel tam mohl oprávnění mezitím povolit.
     val aktualniOnPolohaPovolena by rememberUpdatedState(onPolohaPovolena)
+
+    LaunchedEffect(Unit) {
+        if (stav == StavOpravneni.UDELENO) aktualniOnPolohaPovolena()
+    }
+
     val lifecycle = (activity as? LifecycleOwner)?.lifecycle
     DisposableEffect(lifecycle) {
         val pozorovatel = LifecycleEventObserver { _, udalost ->
@@ -103,7 +114,15 @@ fun PolohaKarta(onPolohaPovolena: () -> Unit) {
                 }) { Text(stringResource(R.string.otevrit_nastaveni)) }
             }
 
-            else -> if (zobrazitVysvetleni) {
+            StavOpravneni.ODMITNUTO -> {
+                Text(stringResource(R.string.poloha_vysvetleni))
+                Spacer(Modifier.height(8.dp))
+                Button(onClick = { spoustec.launch(OPRAVNENI_POLOHA) }) {
+                    Text(stringResource(R.string.poloha_pokracovat))
+                }
+            }
+
+            StavOpravneni.NEZNAMY -> if (zobrazitVysvetleni) {
                 Text(stringResource(R.string.poloha_vysvetleni))
                 Spacer(Modifier.height(8.dp))
                 Button(onClick = {
