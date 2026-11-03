@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">My Weather</string>
+    <string name="mesto_nezname">Unknown city</string>
+    <string name="sdilet_zaznam">Share entry</string>
+    <string name="sdileny_text">%1$s: %2$.1f °C — recorded in MeteoDenik</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="teplota_chybi">Temperature not available</string>
+    <string name="poslat_zpravu">Save entry</string>
+    <string name="title_activity_detail_mesta">DetailMestaActivity</string>
+    <string name="poloha_zjistit">Get location</string>
+    <string name="poloha_vysvetleni">We need your approximate location to show you the weather in the city where you are right now.</string>
+    <string name="poloha_pokracovat">Continue</string>
+    <string name="poloha_povolena">Location is allowed</string>
+    <string name="poloha_bez_opravneni">Without location permission, please choose a city manually.</string>
+    <string name="otevrit_nastaveni">Open settings</string>
+</resources>
