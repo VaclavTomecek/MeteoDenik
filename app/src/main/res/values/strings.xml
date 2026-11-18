@@ -16,6 +16,13 @@
     <string name="poloha_souradnice">Šířka %1$.4f°, délka %2$.4f°</string>
     <string name="poloha_zjistuji">Zjišťuji polohu…</string>
     <string name="poloha_nedostupna">Polohu se zatím nepodařilo zjistit. Zkontrolujte, že je v telefonu zapnutá poloha.</string>
+    <string name="mesta_titulek">Moje města</string>
+    <string name="mesta_prazdno">Zatím tu není žádné město. Přidejte první.</string>
+    <string name="mesto_pole_label">Název města</string>
+    <string name="mesto_pridat">Přidat</string>
+    <string name="mesto_teplota">%1$.1f °C</string>
+    <string name="mesto_teplota_neznama">Teplotu zatím neznáme</string>
+    <string name="mesto_avatar_popis">Značka města</string>
 
     <plurals name="pocet_mest">
         <item quantity="one">%d město v seznamu</item>

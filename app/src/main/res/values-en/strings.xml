@@ -17,6 +17,13 @@
     <string name="poloha_souradnice">Latitude %1$.4f°, longitude %2$.4f°</string>
     <string name="poloha_zjistuji">Getting your location…</string>
     <string name="poloha_nedostupna">Your location is not available yet. Make sure location is turned on in your phone.</string>
+    <string name="mesta_titulek">My cities</string>
+    <string name="mesta_prazdno">No cities yet. Add the first one.</string>
+    <string name="mesto_pole_label">City name</string>
+    <string name="mesto_pridat">Add</string>
+    <string name="mesto_teplota">%1$.1f °C</string>
+    <string name="mesto_teplota_neznama">Temperature not known yet</string>
+    <string name="mesto_avatar_popis">City badge</string>
 
     <plurals name="pocet_mest">
         <item quantity="one">%d city in the list</item>
