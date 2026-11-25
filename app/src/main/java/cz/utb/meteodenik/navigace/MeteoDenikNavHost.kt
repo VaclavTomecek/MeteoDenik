@@ -23,7 +23,8 @@ fun MeteoDenikNavHost() {
         }
         composable<Detail> {
             DetailObrazovka(
-                onZpet = { navController.popBackStack() }
+                // návrat na konkrétní destinaci: dvojklik na Zpět neodebere i samotný seznam
+                onZpet = { navController.popBackStack<Seznam>(inclusive = false) }
             )
         }
     }

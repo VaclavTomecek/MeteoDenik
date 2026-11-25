@@ -8,7 +8,6 @@
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Temperature not available</string>
     <string name="poslat_zpravu">Save entry</string>
-    <string name="title_activity_detail_mesta">City detail</string>
     <string name="poloha_zjistit">Get location</string>
     <string name="poloha_vysvetleni">We need your approximate location to show you the weather in your city. Without permission, you will have to set the city manually.</string>
     <string name="poloha_pokracovat">Continue</string>

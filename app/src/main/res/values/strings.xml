@@ -7,7 +7,6 @@
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Teplota není k dispozici</string>
     <string name="poslat_zpravu">Zapsat záznam</string>
-    <string name="title_activity_detail_mesta">Detail města</string>
     <string name="poloha_zjistit">Zjistit polohu</string>
     <string name="poloha_vysvetleni">Přibližnou polohu potřebujeme, abychom Vám mohli zobrazit počasí v daném městě. Bez povolení si musíte nastavit město ručně.</string>
     <string name="poloha_pokracovat">Pokračovat</string>

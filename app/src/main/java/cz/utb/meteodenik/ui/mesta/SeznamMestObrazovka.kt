@@ -34,7 +34,6 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -136,7 +135,7 @@ private fun MestoKartaPreview() {
 @Composable
 fun PridatMestoRadek(
     nazev: String,
-    jeChyba: Boolean,
+    chyba: Int?,                                  // identifikátor stringového zdroje, null = bez chyby
     onNazevChange: (String) -> Unit,
     onPridat: () -> Unit,
     modifier: Modifier = Modifier
@@ -150,9 +149,9 @@ fun PridatMestoRadek(
             onValueChange = onNazevChange,
             label = { Text(stringResource(R.string.mesto_pole_label)) },
             singleLine = true,
-            isError = jeChyba,
-            supportingText = if (jeChyba) {
-                { Text(stringResource(R.string.mesto_duplikat)) }
+            isError = chyba != null,
+            supportingText = if (chyba != null) {
+                { Text(stringResource(chyba)) }
             } else {
                 null
             },
@@ -173,11 +172,11 @@ fun PridatMestoRadek(
 private fun PridatMestoRadekPreview() {
     MeteoDenikTheme {
         Column(modifier = Modifier.padding(16.dp)) {
-            PridatMestoRadek(nazev = "", jeChyba = false, onNazevChange = {}, onPridat = {})
+            PridatMestoRadek(nazev = "", chyba = null, onNazevChange = {}, onPridat = {})
             Spacer(modifier = Modifier.height(16.dp))
-            PridatMestoRadek(nazev = "Zlín", jeChyba = false, onNazevChange = {}, onPridat = {})
+            PridatMestoRadek(nazev = "Zlín", chyba = null, onNazevChange = {}, onPridat = {})
             Spacer(modifier = Modifier.height(16.dp))
-            PridatMestoRadek(nazev = "Zlín", jeChyba = true, onNazevChange = {}, onPridat = {})
+            PridatMestoRadek(nazev = "Zlín", chyba = R.string.mesto_duplikat, onNazevChange = {}, onPridat = {})
         }
     }
 }
@@ -232,6 +231,7 @@ fun SeznamMestObrazovka(
             onMestoKliknuto(id)             // o navigaci rozhodne NavHost
         },
         onPridejMesto = viewModel::pridejMesto,
+        onNazevZmenen = viewModel::zrusChybu,
         onSmazatMesto = viewModel::smazMesto
     )
 }
@@ -241,13 +241,14 @@ fun SeznamMestObrazovka(
 private fun SeznamMestObsah(
     stav: MestaUiState,
     onMestoKliknuto: (Int) -> Unit,
-    onPridejMesto: (String) -> Unit,
+    onPridejMesto: (String) -> Boolean,           // true = město přidáno
+    onNazevZmenen: () -> Unit,
     onSmazatMesto: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // rozepsaný text patří jednomu poli: rememberSaveable v UI, ne ViewModel
+    // Rozepsaný text nepatří do ViewModelu, protože je to dočasný stav jediného pole, který mimo UI nikdo
+    // nepotřebuje, a rememberSaveable ho na rozdíl od ViewModelu uchová i po zabití procesu systémem.
     var rozepsanyNazev by rememberSaveable { mutableStateOf("") }
-    var jeDuplikat by remember { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -269,16 +270,13 @@ private fun SeznamMestObsah(
             Spacer(modifier = Modifier.height(8.dp))
             PridatMestoRadek(
                 nazev = rozepsanyNazev,
-                jeChyba = jeDuplikat,
+                chyba = stav.chyba,
                 onNazevChange = {
                     rozepsanyNazev = it
-                    jeDuplikat = false
+                    onNazevZmenen()
                 },
                 onPridat = {
-                    val nazev = rozepsanyNazev.trim()
-                    jeDuplikat = stav.mesta.any { it.nazev.trim().equals(nazev, ignoreCase = true) }
-                    if (!jeDuplikat) {
-                        onPridejMesto(nazev)
+                    if (onPridejMesto(rozepsanyNazev)) {
                         rozepsanyNazev = ""
                     }
                 }
@@ -293,11 +291,7 @@ private fun SeznamMestObsah(
                 mesta = stav.mesta,
                 vybraneMestoId = stav.vybraneMestoId,
                 onMestoKliknuto = onMestoKliknuto,
-                onSmazatMesto = { id ->
-                    onSmazatMesto(id)
-                    // Smazané město mohlo být právě to duplicitní
-                    jeDuplikat = false
-                }
+                onSmazatMesto = onSmazatMesto
             )
         }
     }
@@ -311,7 +305,8 @@ private fun SeznamMestObsahPreview() {
         SeznamMestObsah(
             stav = MestaUiState(mesta = ukazkovaMesta, vybraneMestoId = 1),
             onMestoKliknuto = {},
-            onPridejMesto = {},
+            onPridejMesto = { true },
+            onNazevZmenen = {},
             onSmazatMesto = {}
         )
     }
@@ -324,7 +319,8 @@ private fun SeznamMestObsahPrazdnyPreview() {
         SeznamMestObsah(
             stav = MestaUiState(),
             onMestoKliknuto = {},
-            onPridejMesto = {},
+            onPridejMesto = { true },
+            onNazevZmenen = {},
             onSmazatMesto = {}
         )
     }

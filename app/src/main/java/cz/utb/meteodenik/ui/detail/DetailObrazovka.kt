@@ -21,13 +21,25 @@ fun DetailObrazovka(
     viewModel: DetailViewModel = viewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
+    val mesto = stav.mesto      // null = město s daným id neexistuje
 
     Scaffold { insety ->
         Column(modifier = Modifier.padding(insety).padding(16.dp)) {
             Text(
-                text = stav.mesto?.nazev ?: stringResource(R.string.mesto_nezname),
+                text = mesto?.nazev ?: stringResource(R.string.mesto_nezname),
                 style = MaterialTheme.typography.headlineMedium
             )
+            if (mesto != null) {
+                Text(
+                    text = if (mesto.teplotaC != null) {
+                        stringResource(R.string.teplota_format, mesto.teplotaC)
+                    } else {
+                        stringResource(R.string.teplota_chybi)
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
             Button(onClick = onZpet, modifier = Modifier.padding(top = 24.dp)) {
                 Text(stringResource(R.string.zpet))
             }
