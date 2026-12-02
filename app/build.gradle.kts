@@ -34,6 +34,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true      // bez toho neexistuje BuildConfig.DEBUG
     }
 }
 
@@ -56,4 +57,10 @@ dependencies {
     implementation(libs.androidx.navigation.compose)              // NavHost, NavController
     implementation(libs.androidx.lifecycle.viewmodel.compose)     // funkce viewModel()
     implementation(libs.androidx.lifecycle.runtime.compose)       // collectAsStateWithLifecycle()
+    implementation(libs.retrofit)                                  // HTTP klient z rozhraní s anotacemi
+    implementation(libs.retrofit.kotlinx.serialization)           // konvertor JSON pro Retrofit
+    implementation(libs.kotlinx.serialization.json)               // převod JSON <-> Kotlin
+    implementation(platform(libs.okhttp.bom))                     // platform(), ne obyčejná závislost!
+    implementation(libs.okhttp)                                    // spojení, šifrování, timeouty
+    implementation(libs.okhttp.logging.interceptor)               // výpis provozu do Logcatu
 }
