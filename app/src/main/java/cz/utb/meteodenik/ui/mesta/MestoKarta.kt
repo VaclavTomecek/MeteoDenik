@@ -17,8 +17,10 @@ fun MestoKarta(radek: MestoSPocasim, modifier: Modifier = Modifier) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(text = radek.mesto.nazev, style = MaterialTheme.typography.titleMedium)
             Text(
-                text = radek.pocasi?.let { stringResource(R.string.teplota_format, it.teplotaC) }
-                    ?: stringResource(R.string.teplota_chybi),
+                // „−4,7 °C · Polojasno“ – číslo i oddělovač jsou ve strings.xml
+                text = radek.pocasi?.let {
+                    stringResource(R.string.teplota_a_stav, it.teplotaC, stringResource(it.stav.popisId()))
+                } ?: stringResource(R.string.teplota_chybi),
                 style = MaterialTheme.typography.bodyMedium
             )
         }

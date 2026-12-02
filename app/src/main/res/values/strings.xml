@@ -46,6 +46,10 @@
     <string name="stav_prehanky">Přeháňky</string>
     <string name="stav_bourka">Bouřka</string>
     <string name="stav_neznamy">Neznámý stav</string>
+    <string name="teplota_a_stav">%1$.1f °C · %2$s</string>
+    <string name="detail_vlhkost">Vlhkost: %1$d %%</string>
+    <string name="detail_vitr">Vítr: %1$.1f km/h</string>
+    <string name="detail_cas_mereni">Měřeno: %1$s</string>
 
     <plurals name="mesta_pocet">
         <item quantity="one">%1$d město</item>
