@@ -10,19 +10,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
+import cz.utb.meteodenik.model.MestoSPocasim     // třída se přesunula do model
 
 @Composable
-fun MestoKarta(radek: MestoSPocasim, modifier: Modifier = Modifier) {
+fun MestoKarta(radek: MestoSPocasim, jednotka: JednotkaTeploty, modifier: Modifier = Modifier) {
     Card(modifier = modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(text = radek.mesto.nazev, style = MaterialTheme.typography.titleMedium)
-            Text(
-                // „−4,7 °C · Polojasno“ – číslo i oddělovač jsou ve strings.xml
-                text = radek.pocasi?.let {
-                    stringResource(R.string.teplota_a_stav, it.teplotaC, stringResource(it.stav.popisId()))
-                } ?: stringResource(R.string.teplota_chybi),
-                style = MaterialTheme.typography.bodyMedium
-            )
+            val pocasi = radek.pocasi
+            if (pocasi == null) {
+                Text(stringResource(R.string.teplota_chybi))
+            } else {
+                Teplota(stupneC = pocasi.teplotaC, jednotka = jednotka)
+            }
         }
     }
 }

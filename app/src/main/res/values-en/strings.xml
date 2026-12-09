@@ -33,6 +33,8 @@
         <item quantity="one">%1$d city</item>
         <item quantity="other">%1$d cities</item>
     </plurals>
+    <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+    <string name="prepnout_jednotky">°C / °F</string>
 
     <plurals name="pocet_mest">
         <item quantity="one">%d city in the list</item>

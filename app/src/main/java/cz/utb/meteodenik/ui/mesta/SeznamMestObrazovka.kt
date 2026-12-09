@@ -16,13 +16,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import cz.utb.meteodenik.R
 
 @Composable
 fun SeznamMestObrazovka(
     onMestoKliknuto: (Int) -> Unit,
-    viewModel: MestaViewModel = viewModel()
+    viewModel: MestaViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -39,18 +39,21 @@ fun SeznamMestObrazovka(
                     text = stringResource(R.string.mesta_titulek),
                     style = MaterialTheme.typography.headlineSmall
                 )
-                // Gesto uživatele = vynucená obnova, cache Repository se obejde.
-                TextButton(onClick = { viewModel.obnov(vynutit = true) }) {
-                    Text(stringResource(R.string.akce_obnovit))
+                Row {
+                    // Přepnutí jen zapíše do DataStore; seznam přepočítá combine ve ViewModelu.
+                    TextButton(onClick = viewModel::prepniJednotku) {
+                        Text(stringResource(R.string.prepnout_jednotky))
+                    }
+                    // Gesto uživatele = vynucená obnova.
+                    TextButton(onClick = { viewModel.obnov(vynutit = true) }) {
+                        Text(stringResource(R.string.akce_obnovit))
+                    }
                 }
             }
             SeznamMestObsah(
                 stav = stav,
                 onZkusitZnovu = { viewModel.obnov(vynutit = true) },
-                onMestoKliknuto = { id ->
-                    viewModel.vyberMesto(id)
-                    onMestoKliknuto(id)              // navigace na detail z lekce 08
-                }
+                onMestoKliknuto = onMestoKliknuto    // navigace na detail z lekce 08
             )
         }
     }

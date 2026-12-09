@@ -50,6 +50,8 @@
     <string name="detail_vlhkost">Vlhkost: %1$d %%</string>
     <string name="detail_vitr">Vítr: %1$.1f km/h</string>
     <string name="detail_cas_mereni">Měřeno: %1$s</string>
+    <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+    <string name="prepnout_jednotky">°C / °F</string>
 
     <plurals name="mesta_pocet">
         <item quantity="one">%1$d město</item>
