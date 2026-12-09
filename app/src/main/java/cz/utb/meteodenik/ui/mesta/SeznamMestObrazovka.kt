@@ -50,6 +50,7 @@ fun SeznamMestObrazovka(
                     }
                 }
             }
+            HledaniMest()                            // přidání města: síť → Room → seznam sám
             SeznamMestObsah(
                 stav = stav,
                 onZkusitZnovu = { viewModel.obnov(vynutit = true) },

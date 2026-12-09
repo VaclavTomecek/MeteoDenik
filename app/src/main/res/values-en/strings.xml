@@ -35,6 +35,9 @@
     </plurals>
     <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
     <string name="prepnout_jednotky">°C / °F</string>
+    <string name="hledani_napoveda">Find a city</string>
+    <string name="akce_hledat">Search</string>
+    <string name="hledani_nic_nenalezeno">No city found</string>
 
     <plurals name="pocet_mest">
         <item quantity="one">%d city in the list</item>

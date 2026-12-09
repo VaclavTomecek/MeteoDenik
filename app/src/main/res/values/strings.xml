@@ -52,6 +52,9 @@
     <string name="detail_cas_mereni">Měřeno: %1$s</string>
     <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
     <string name="prepnout_jednotky">°C / °F</string>
+    <string name="hledani_napoveda">Najít město</string>
+    <string name="akce_hledat">Hledat</string>
+    <string name="hledani_nic_nenalezeno">Žádné město nenalezeno</string>
 
     <plurals name="mesta_pocet">
         <item quantity="one">%1$d město</item>
