@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Named
 import javax.inject.Singleton
 
-/** Totéž co object Sit z lekce 11, jen jako recepty pro Hilt. */
+
 @Module
 @InstallIn(SingletonComponent::class)
 object SitModul {

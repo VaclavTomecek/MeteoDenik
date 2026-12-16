@@ -38,6 +38,10 @@
     <string name="hledani_napoveda">Find a city</string>
     <string name="akce_hledat">Search</string>
     <string name="hledani_nic_nenalezeno">No city found</string>
+    <string name="historie_nacti">Load history</string>
+    <string name="historie_chyba">Error: %1$s</string>
+    <string name="historie_naplanovat">Schedule history</string>
+    <string name="historie_stav_ulohy">Task state: %1$s</string>
 
     <plurals name="pocet_mest">
         <item quantity="one">%d city in the list</item>

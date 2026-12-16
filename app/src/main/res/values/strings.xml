@@ -55,6 +55,10 @@
     <string name="hledani_napoveda">Najít město</string>
     <string name="akce_hledat">Hledat</string>
     <string name="hledani_nic_nenalezeno">Žádné město nenalezeno</string>
+    <string name="historie_nacti">Načti historii</string>
+    <string name="historie_chyba">Chyba: %1$s</string>
+    <string name="historie_naplanovat">Naplánovat historii</string>
+    <string name="historie_stav_ulohy">Stav úlohy: %1$s</string>
 
     <plurals name="mesta_pocet">
         <item quantity="one">%1$d město</item>
