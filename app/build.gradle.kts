@@ -78,4 +78,9 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.kotlinx.coroutines.test)
+    implementation(libs.androidx.work.runtime.ktx)                // WorkManager + CoroutineWorker
+    implementation(libs.androidx.hilt.work)                       // @HiltWorker, HiltWorkerFactory
+    ksp(libs.androidx.hilt.compiler)                              // ksp(), NE implementation()
+    implementation(libs.kotlinx.coroutines.android)               // volitelné
+    androidTestImplementation(libs.androidx.work.testing)         // WorkManagerTestInitHelper
 }
