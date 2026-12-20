@@ -1,0 +1,6 @@
+12-02 17:20:49.435 24362 24387 I OkHttp  : --> GET https://api.open-meteo.com/v1/forecast?latitude=49.2265&longitude=17.6683&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto
+12-02 17:20:49.691 24362 24387 I OkHttp  : <-- 200 OK https://api.open-meteo.com/v1/forecast?latitude=49.2265&longitude=17.6683&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (256ms)
+12-02 17:20:50.273 24362 24387 I OkHttp  : --> GET https://api.open-meteo.com/v1/forecast?latitude=49.1951&longitude=16.6068&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto
+12-02 17:20:50.326 24362 24387 I OkHttp  : <-- 200 OK https://api.open-meteo.com/v1/forecast?latitude=49.1951&longitude=16.6068&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (53ms)
+12-02 17:20:50.391 24362 24387 I OkHttp  : --> GET https://api.open-meteo.com/v1/forecast?latitude=49.8209&longitude=18.2625&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto
+12-02 17:20:50.423 24362 24387 I OkHttp  : <-- 200 OK https://api.open-meteo.com/v1/forecast?latitude=49.8209&longitude=18.2625&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (30ms)

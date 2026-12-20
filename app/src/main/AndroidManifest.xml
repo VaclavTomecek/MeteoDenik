@@ -2,12 +2,24 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+
     <application
-        android:allowBackup="true"
+        android:name=".MeteoAplikace"
+        android:allowBackup="false"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locale_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MeteoDenik">
@@ -23,6 +35,42 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- NOVÉ: odebrat výchozí inicializátor WorkManageru, jinak se HiltWorkerFactory nepoužije -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+        <!-- vedle bloku InitializationProvider z lekce 09, ne do něj -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Ověření přístupu zvenčí (20. 12. 2026): příkaz adb shell content query
+             na adresu content://cz.utb.meteodenik.provider/mesta skončil chybou:
+               Error while accessing provider:cz.utb.meteodenik.provider
+               java.lang.SecurityException: Permission Denial: opening provider
+               cz.utb.meteodenik.data.MestaProvider from (null) (pid=24565, uid=2000)
+               that is not exported from UID 10227
+             Stejnou chybou skončil i příkaz adb shell content gettype. -->
+        <provider
+            android:name=".data.MestaProvider"
+            android:authorities="cz.utb.meteodenik.provider"
+            android:enabled="true"
+            android:exported="false" />
     </application>
 
 </manifest>
