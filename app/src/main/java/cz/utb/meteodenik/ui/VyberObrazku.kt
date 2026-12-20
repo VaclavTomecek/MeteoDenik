@@ -71,7 +71,7 @@ fun NahledObrazku(uri: Uri) {
         } catch (e: CancellationException) {
             throw e                                 // zrušení korutiny nepolykat
         } catch (e: Exception) {                    // typicky SecurityException bez trvalého grantu
-            Log.e("NahledObrazku", "Obrázek $uri nelze načíst", e)
+            Log.e("NahledObrazku", "Obrázek nelze načíst: ${e.javaClass.simpleName}")
             chyba = e.javaClass.simpleName
         }
     }

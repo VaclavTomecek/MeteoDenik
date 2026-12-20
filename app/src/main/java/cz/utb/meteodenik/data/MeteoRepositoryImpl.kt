@@ -6,6 +6,7 @@ import cz.utb.meteodenik.data.local.ZaznamEntity
 import cz.utb.meteodenik.data.local.doDomeny
 import cz.utb.meteodenik.data.remote.GeoApi
 import cz.utb.meteodenik.data.remote.MeteoApi
+import cz.utb.meteodenik.data.remote.jePlatne
 import cz.utb.meteodenik.data.remote.toDomain      // mapování DTO → model z lekce 11
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.MestoSPocasim
@@ -29,10 +30,10 @@ class MeteoRepositoryImpl @Inject constructor(
         var prvniChyba: DuvodSelhani? = null
         for (mesto in dao.nactiMesta()) {
             when (val v = bezpecneVolani {
-                meteoApi.aktualniPocasi(sirka = mesto.sirka, delka = mesto.delka)
+                meteoApi.aktualniPocasi(sirka = mesto.sirka, delka = mesto.delka).toDomain()
             }) {
                 is VysledekSite.Uspech -> {
-                    val z = v.data.toDomain()
+                    val z = v.data
                     // Jediný zápis do zdroje pravdy. UI se o něm dozví Flow-em.
                     dao.ulozZaznam(
                         ZaznamEntity(
@@ -61,5 +62,5 @@ class MeteoRepositoryImpl @Inject constructor(
         dao.smazMesto(MestoEntity(mesto.id, mesto.nazev, mesto.sirka, mesto.delka))
 
     override suspend fun najdiMesta(dotaz: String): VysledekSite<List<NalezeneMesto>> =
-        bezpecneVolani { geoApi.najdiMesta(nazev = dotaz).results.map { it.toDomain() } }
+        bezpecneVolani { geoApi.najdiMesta(nazev = dotaz).results.filter { it.jePlatne() }.map { it.toDomain() } }
 }

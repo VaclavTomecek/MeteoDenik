@@ -5,15 +5,35 @@ import cz.utb.meteodenik.data.remote.dto.PredpovedDto
 import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.NalezeneMesto
 import cz.utb.meteodenik.model.StavPocasi
+import kotlinx.serialization.SerializationException
 import java.time.LocalDateTime
 
-internal fun PredpovedDto.toDomain(): MeteoZaznam = MeteoZaznam(
-    cas = LocalDateTime.parse(current.time),
-    teplotaC = current.teplotaC,
-    vlhkostProcent = current.vlhkostProcent,
-    rychlostVetruKmH = current.rychlostVetruKmH,
-    stav = wmoNaStav(current.kodPocasi)
-)
+/** Hodnoty mimo fyzikálně možný rozsah znamenají neplatnou odpověď, ne měření. */
+internal fun PredpovedDto.toDomain(): MeteoZaznam {
+    over(current.teplotaC in -100.0..70.0) { "teplota ${current.teplotaC} °C" }
+    over(current.vlhkostProcent in 0..100) { "vlhkost ${current.vlhkostProcent} %" }
+    over(current.rychlostVetruKmH in 0.0..500.0) { "vítr ${current.rychlostVetruKmH} km/h" }
+    return MeteoZaznam(
+        cas = LocalDateTime.parse(current.time),
+        teplotaC = current.teplotaC,
+        vlhkostProcent = current.vlhkostProcent,
+        rychlostVetruKmH = current.rychlostVetruKmH,
+        stav = wmoNaStav(current.kodPocasi)
+    )
+}
+
+private const val MAX_DELKA_NAZVU = 100
+
+/** Místo z geokódování, které se smí uložit do databáze. */
+internal fun GeoMistoDto.jePlatne(): Boolean =
+    name.isNotBlank() && name.length <= MAX_DELKA_NAZVU &&
+        (admin1?.length ?: 0) <= MAX_DELKA_NAZVU &&
+        (country?.length ?: 0) <= MAX_DELKA_NAZVU &&
+        latitude in -90.0..90.0 && longitude in -180.0..180.0
+
+private inline fun over(podminka: Boolean, popis: () -> String) {
+    if (!podminka) throw SerializationException("Hodnota mimo rozsah: ${popis()}")
+}
 
 internal fun GeoMistoDto.toDomain(): NalezeneMesto = NalezeneMesto(
     nazev = name,

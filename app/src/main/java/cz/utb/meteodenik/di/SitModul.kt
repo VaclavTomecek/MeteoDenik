@@ -24,6 +24,7 @@ object SitModul {
 
     private const val URL_PREDPOVED = "https://api.open-meteo.com/"
     private const val URL_GEOKODOVANI = "https://geocoding-api.open-meteo.com/"
+    private const val HLAVICKA_KLIC = "X-Api-Key"
 
     @Provides
     @Singleton
@@ -38,9 +39,19 @@ object SitModul {
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
         .apply {
+            if (BuildConfig.METEO_API_KLIC.isNotBlank()) {
+                addInterceptor { retezec ->
+                    retezec.proceed(
+                        retezec.request().newBuilder()
+                            .header(HLAVICKA_KLIC, BuildConfig.METEO_API_KLIC)
+                            .build()
+                    )
+                }
+            }
             if (BuildConfig.DEBUG) {
                 addInterceptor(HttpLoggingInterceptor().apply {
                     level = HttpLoggingInterceptor.Level.BODY
+                    redactHeader(HLAVICKA_KLIC)          // klíč se do Logcatu nevypíše
                 })
             }
         }

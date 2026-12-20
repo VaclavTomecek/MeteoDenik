@@ -55,7 +55,7 @@ private fun zeptejSe(
             spravce, poskytovatel, null as CancellationSignal?, ContextCompat.getMainExecutor(context)
         ) { poloha: Location? ->
             val vysledek = poloha ?: spravce.getLastKnownLocation(poskytovatel)    // čerstvá, jinak poslední známá
-            Log.d(TAG, "zjistiPolohu  výsledek   (poskytovatel = $poskytovatel, $vysledek)")
+            Log.d(TAG, "zjistiPolohu  výsledek   (poskytovatel = $poskytovatel, nalezeno = ${vysledek != null})")
             priVysledku(vysledek)
         }
     } catch (e: SecurityException) {                    // oprávnění mezitím odebráno
