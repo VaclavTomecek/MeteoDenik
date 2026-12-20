@@ -26,9 +26,9 @@ android {
     buildTypes {
         release {
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = true   // AGP 9.3+: jediný přepínač – R8 pro kód i zdroje
             }
+            signingConfig = signingConfigs.getByName("debug")   // jen pro dnešní cvičení!
         }
     }
     compileOptions {
