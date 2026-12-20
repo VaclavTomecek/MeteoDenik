@@ -1,6 +1,6 @@
 # Bezpečnostní audit – MeteoDeník
 
-Cvičení 13.1. Audit podle kontrolního seznamu třinácti bodů (koncept 5) po lekci 10.
+Cvičení 13.1. 
 Datum: 20. 12. 2026, větev `lekce-13-bezpecnost-aplikaci`.
 
 Závažnost: vysoká / střední / nízká / N/A (nic nenalezeno nebo se netýká).
@@ -40,4 +40,3 @@ Smyšlený klíč `meteoApiKlic` se přesunul z kódu do `local.properties`, kte
 1. **Vlastní server mezi aplikací a API.** Kdyby služba vyžadovala klíč, zůstal by jen na serveru. Server by zároveň omezoval počet dotazů a validoval data dřív, než se dostanou do aplikace.
 2. **Přihlašování.** Účet přes Credential Manager (passkey / OAuth), krátkodobé přístupové tokeny držené jen v paměti a obnovovací token chráněný klíčem z Android Keystore, nikdy v DataStore v čitelné podobě.
 3. **Play Integrity API.** Server by u každého citlivého požadavku ověřil, že přichází z nemodifikované aplikace z Google Play na zařízení, které prošlo kontrolou integrity, a odmítl by upravené APK nebo emulátory.
-   Copy-Item app\build\outputs\apk\release\app-release.apk $env:TEMP\md.zip
