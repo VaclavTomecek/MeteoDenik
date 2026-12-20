@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- files-path = context.filesDir; path je podsložka (export/ i export fungují stejně), nikdy jeden soubor -->
+    <files-path name="export" path="export/" />
+</paths>

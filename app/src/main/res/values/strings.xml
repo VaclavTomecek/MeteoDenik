@@ -59,6 +59,12 @@
     <string name="historie_chyba">Chyba: %1$s</string>
     <string name="historie_naplanovat">Naplánovat historii</string>
     <string name="historie_stav_ulohy">Stav úlohy: %1$s</string>
+    <string name="export_csv">Exportovat CSV</string>
+    <string name="export_csv_popis">Exportovat seznam měst do CSV</string>
+    <string name="export_chooser">Sdílet export</string>
+    <string name="export_selhal">Export se nepodařil</string>
+    <string name="vyber_obrazek">Vybrat obrázek</string>
+    <string name="obrazek_mesta">Obrázek města</string>
 
     <plurals name="mesta_pocet">
         <item quantity="one">%1$d město</item>

@@ -46,6 +46,23 @@
                 android:value="androidx.startup"
                 tools:node="remove" />
         </provider>
+
+        <!-- vedle bloku InitializationProvider z lekce 09, ne do něj -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <provider
+            android:name=".data.MestaProvider"
+            android:authorities="cz.utb.meteodenik.provider"
+            android:enabled="true"
+            android:exported="false" />
     </application>
 
 </manifest>

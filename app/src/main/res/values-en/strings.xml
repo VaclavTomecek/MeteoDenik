@@ -42,6 +42,12 @@
     <string name="historie_chyba">Error: %1$s</string>
     <string name="historie_naplanovat">Schedule history</string>
     <string name="historie_stav_ulohy">Task state: %1$s</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="export_csv_popis">Export the city list to CSV</string>
+    <string name="export_chooser">Share export</string>
+    <string name="export_selhal">Export failed</string>
+    <string name="vyber_obrazek">Choose image</string>
+    <string name="obrazek_mesta">City image</string>
 
     <plurals name="pocet_mest">
         <item quantity="one">%d city in the list</item>

@@ -8,6 +8,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -15,6 +16,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.model.MeteoZaznam
+import cz.utb.meteodenik.ui.VyberObrazkuProMesto
 import cz.utb.meteodenik.ui.mesta.popisId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -26,6 +28,7 @@ fun DetailObrazovka(
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
     val mesto = stav.mesto      // null = město s daným id neexistuje
+    val obrazekVm: ObrazekMestaViewModel = hiltViewModel()
 
     Scaffold { insety ->
         Column(modifier = Modifier.padding(insety)) {
@@ -36,6 +39,15 @@ fun DetailObrazovka(
                 )
                 // Poslední měření z databáze; obnovu (a její chyby) řeší seznam.
                 stav.pocasi?.let { PocasiDetail(zaznam = it) }
+                mesto?.let { m ->
+                    val mestoId = m.id
+                    val adresa by remember(mestoId) { obrazekVm.adresa(mestoId) }
+                        .collectAsStateWithLifecycle(initialValue = null)
+                    VyberObrazkuProMesto(
+                        ulozenaAdresa = adresa,
+                        onVybrano = { uri -> obrazekVm.uloz(mestoId, uri.toString()) }
+                    )
+                }
                 Button(onClick = onZpet, modifier = Modifier.padding(top = 24.dp)) {
                     Text(stringResource(R.string.zpet))
                 }
