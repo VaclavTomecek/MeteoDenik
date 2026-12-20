@@ -48,6 +48,12 @@
     <string name="export_selhal">Export failed</string>
     <string name="vyber_obrazek">Choose image</string>
     <string name="obrazek_mesta">City image</string>
+    <string name="provider_vsechna_mesta">All cities</string>
+    <string name="provider_mesto_2">City no. 2</string>
+    <string name="provider_neznama_cesta">Unknown path</string>
+    <string name="provider_radek_teplota">%1$d: %2$s (%3$.1f °C)</string>
+    <string name="provider_radek_bez_mereni">%1$d: %2$s (no measurement)</string>
+    <string name="provider_zadna_mesta">The provider returned no cities</string>
 
     <plurals name="pocet_mest">
         <item quantity="one">%d city in the list</item>

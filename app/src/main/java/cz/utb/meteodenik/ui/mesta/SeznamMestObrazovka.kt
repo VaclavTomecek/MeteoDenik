@@ -1,6 +1,5 @@
 package cz.utb.meteodenik.ui.mesta
 
-import android.content.ContentUris
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,11 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import cz.utb.meteodenik.R
-import cz.utb.meteodenik.data.MestaKontrakt
 import cz.utb.meteodenik.prace.Planovac
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -32,7 +29,6 @@ fun SeznamMestObrazovka(
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current                  // Context do ViewModelu nedáváme (lekce 08)
-    val providerVm: ProviderTestViewModel = hiltViewModel()
 
     Scaffold(
         topBar = {
@@ -60,18 +56,7 @@ fun SeznamMestObrazovka(
                 Button(onClick = { Planovac.naplanujDenniAktualizaci(context) }) { Text("Naplánovat aktualizaci") }
                 Button(onClick = { Planovac.aktualizujHned(context) }) { Text("Aktualizovat hned") }
             }
-            Row(
-                modifier = Modifier.padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Button(onClick = { providerVm.otestuj() }) { Text("Seznam") }
-                Button(onClick = {
-                    providerVm.otestuj(ContentUris.withAppendedId(MestaKontrakt.URI_MESTA, 2L))
-                }) { Text("Id 2") }
-                Button(onClick = {
-                    providerVm.otestuj("content://cz.utb.meteodenik.provider/pocasi".toUri())
-                }) { Text("Neznámé") }
-            }
+            ProviderTestSekce()
             HistorieUloha()                          // cvičení 9.2: naplánování + stav úlohy
             HledaniMest()                            // přidání města: síť → Room → seznam sám
             HistorieSekce()                          // cvičení 9.1: main-safe načtení historie

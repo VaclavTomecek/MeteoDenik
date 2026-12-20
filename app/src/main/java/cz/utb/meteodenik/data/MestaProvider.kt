@@ -30,6 +30,11 @@ class MestaProvider : ContentProvider() {
         fun mestoDao(): MestoDao
     }
 
+    // DAO se nezískává v onCreate(), ale až při prvním dotazu (by lazy). Důvody:
+    // 1) Systém volá onCreate() všech providerů na hlavním vlákně při každém spuštění
+    //    aplikace, i když se na provider nikdo nezeptá. Každá práce navíc tam zpomaluje start.
+    // 2) onCreate() provideru běží dřív než Application.onCreate(), kde Hilt teprve dokončuje
+    //    injekci. Závislosti se proto berou až ve chvíli, kdy jsou jistě připravené.
     private val dao: MestoDao by lazy {
         val aplikace = requireNotNull(context).applicationContext
         EntryPointAccessors.fromApplication(aplikace, MestaProviderVstup::class.java).mestoDao()
@@ -111,6 +116,11 @@ class MestaProvider : ContentProvider() {
         return smazano
     }
 
+    // update() záměrně není podporován:
+    // - Název a souřadnice města pocházejí z geokódovacího API a jsou na ně navázaná měření.
+    //   Kdyby je jiná aplikace přepsala, měření by patřila k jinému místu.
+    // - Sloupec teplota se počítá z posledního měření, není to hodnota, kterou by šlo zapsat.
+    // Kdo chce město změnit, smaže ho přes delete() a vloží znovu přes insert().
     override fun update(
         uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?
     ): Int = throw UnsupportedOperationException("MestaProvider je jen pro čtení, vkládání a mazání")

@@ -65,6 +65,12 @@
     <string name="export_selhal">Export se nepodařil</string>
     <string name="vyber_obrazek">Vybrat obrázek</string>
     <string name="obrazek_mesta">Obrázek města</string>
+    <string name="provider_vsechna_mesta">Všechna města</string>
+    <string name="provider_mesto_2">Město č. 2</string>
+    <string name="provider_neznama_cesta">Neznámá cesta</string>
+    <string name="provider_radek_teplota">%1$d: %2$s (%3$.1f °C)</string>
+    <string name="provider_radek_bez_mereni">%1$d: %2$s (bez měření)</string>
+    <string name="provider_zadna_mesta">Provider nevrátil žádné město</string>
 
     <plurals name="mesta_pocet">
         <item quantity="one">%1$d město</item>

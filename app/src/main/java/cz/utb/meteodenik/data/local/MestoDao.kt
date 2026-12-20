@@ -33,6 +33,12 @@ interface MestoDao {
     suspend fun smazMesto(mesto: MestoEntity)
 
     // ── NOVÉ v lekci 10: jen pro MestaProvider ──────────────────────────────
+    // Tyto metody nejsou suspend, protože je volá ContentProvider. Jeho metody query(),
+    // insert() a delete() jsou obyčejné (synchronní) funkce, které musí výsledek vrátit
+    // přímo jako návratovou hodnotu. Suspend funkci z nich zavolat nelze, leda přes
+    // runBlocking, který by vlákno stejně zablokoval. Room u blokujících metod kontroluje
+    // jen to, že se nevolají na hlavním vlákně – proto MestaProviderKlient volá resolver
+    // na Dispatchers.IO. Mimo provider se nepoužívají, zbytek aplikace má suspend a Flow.
 
     @Query("""
         SELECT m.id AS id, m.nazev AS nazev, m.zem_sirka AS sirka, m.zem_delka AS delka,
